@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>batli.in — Premium Drinkware</title>
+<meta name="description" content="Premium drinkware built for everyday life. Sturdy, sleek, and made to keep up with you.">
+
+<!--
+  ============================================================
+  WHATSAPP ORDERING — READ BEFORE PUBLISHING
+  Every "Buy Now" button below links to a WhatsApp chat via a
+  wa.me link. Replace the placeholder number 919416264587 with
+  your real WhatsApp Business number (country code + number,
+  no + sign, no spaces) in ALL THREE locations marked
+  "UPDATE WHATSAPP NUMBER HERE".
+  ============================================================
+-->
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..900&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<!-- Tailwind CDN -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          paper: '#F3F8F6',
+          'paper-deep': '#E6F0EC',
+          sand: '#F4EEDF',
+          ink: '#15241F',
+          'ink-soft': '#46564F',
+          aqua: '#0F7A70',
+          'aqua-deep': '#0B5E56',
+          'aqua-light': '#6FCBBB',
+          verdigris: '#5C8F72',
+          'verdigris-soft': '#8FB89C',
+        },
+        fontFamily: {
+          display: ['"Bricolage Grotesque"', 'sans-serif'],
+          body: ['"Inter"', 'sans-serif'],
+          mono: ['"IBM Plex Mono"', 'monospace'],
+        },
+      }
+    }
+  }
+</script>
+
+<style>
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Inter', sans-serif; }
+
+  /* ---------- Motion ---------- */
+  @keyframes float {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50%      { transform: translateY(-18px) rotate(0.4deg); }
+  }
+  .animate-float { animation: float 6.5s ease-in-out infinite; }
+
+  @keyframes sway {
+    0%, 100% { transform: rotate(7deg); }
+    50%      { transform: rotate(2deg); }
+  }
+  .animate-sway { animation: sway 5s ease-in-out infinite; transform-origin: top center; }
+
+  @keyframes spin-slow {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+  }
+  .animate-spin-slow { animation: spin-slow 100s linear infinite; }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity .8s ease, transform .8s ease;
+  }
+  .reveal.in-view { opacity: 1; transform: none; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .animate-float, .animate-sway, .animate-spin-slow { animation: none !important; }
+    .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+  }
+
+  /* ---------- Buttons ---------- */
+  .btn-aqua {
+    background-color: #0F7A70;
+    color: #F3F8F6;
+    transition: transform .25s ease, box-shadow .25s ease, background-color .25s ease;
+    box-shadow: 0 10px 26px -10px rgba(15,122,112,0.5);
+  }
+  .btn-aqua:hover {
+    transform: translateY(-2px) scale(1.02);
+    background-color: #0B5E56;
+    box-shadow: 0 16px 34px -10px rgba(15,122,112,0.6);
+  }
+  .btn-aqua:active { transform: translateY(0) scale(0.99); }
+
+  .btn-paper {
+    background-color: #F3F8F6;
+    color: #0B5E56;
+    transition: transform .25s ease, box-shadow .25s ease, background-color .25s ease;
+  }
+  .btn-paper:hover {
+    transform: translateY(-2px) scale(1.02);
+    background-color: #ffffff;
+  }
+
+  /* Visible keyboard focus */
+  a:focus-visible, button:focus-visible {
+    outline: 2px solid #0F7A70;
+    outline-offset: 3px;
+  }
+
+  .text-balance { text-wrap: balance; }
+</style>
+</head>
+
+<body class="bg-paper text-ink-soft font-body antialiased">
+
+  <!-- =========================================================
+       HEADER — sticky nav, logo left, Buy Now CTA always visible
+  ========================================================== -->
+  <header id="site-header" class="fixed top-0 inset-x-0 z-50 border-b border-ink/0 bg-paper/85 backdrop-blur transition-shadow duration-300">
+    <div class="max-w-6xl mx-auto px-6 h-16 md:h-20 flex items-center justify-between">
+      <a href="#top" class="font-display font-extrabold text-xl md:text-2xl tracking-tight text-ink">
+        batli<span class="text-aqua">.</span>in
+      </a>
+      <!-- UPDATE WHATSAPP NUMBER HERE (1 of 3) -->
+      <a href="https://wa.me/919416264587?text=Hi%21%20I%27d%20like%20to%20order%20this%20product%20from%20batli.in"
+         target="_blank" rel="noopener"
+         class="btn-aqua font-mono text-xs md:text-sm uppercase tracking-wider font-medium px-4 py-2 md:px-6 md:py-2.5 rounded-full inline-flex items-center gap-2">
+        <svg viewBox="0 0 24 24" fill="currentColor" class="w-4 h-4 shrink-0"><path d="M12.04 2c-5.46 0-9.9 4.44-9.9 9.9 0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.9-4.44 9.9-9.9 0-2.64-1.03-5.12-2.9-6.99A9.82 9.82 0 0 0 12.04 2zm5.78 14.14c-.24.68-1.4 1.32-1.93 1.4-.5.08-1.12.11-1.8-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.17-4.94-4.37-.14-.2-1.18-1.57-1.18-3 0-1.42.75-2.12 1.02-2.41.26-.29.58-.36.77-.36.2 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2 .89 2.14.07.14.12.31.02.5-.1.19-.15.31-.29.48-.14.17-.3.37-.43.5-.14.14-.29.29-.13.57.17.28.75 1.24 1.62 2.01 1.11.99 2.05 1.3 2.33 1.44.28.14.44.12.6-.07.17-.19.71-.83.9-1.11.19-.28.38-.24.63-.14.26.1 1.65.78 1.93.92.28.14.47.21.54.33.07.12.07.68-.17 1.36z"/></svg>
+        Buy Now
+      </a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- =========================================================
+         HERO SECTION
+    ========================================================== -->
+    <section class="relative overflow-hidden bg-paper pt-32 pb-24 md:pt-44 md:pb-32">
+
+      <!-- ambient ripple rings, purely decorative -->
+      <div class="pointer-events-none absolute inset-0 flex items-center justify-center">
+        <svg class="animate-spin-slow opacity-[0.08]" width="900" height="900" viewBox="0 0 900 900" fill="none">
+          <circle cx="450" cy="450" r="200" stroke="#0F7A70" stroke-width="1"/>
+          <circle cx="450" cy="450" r="320" stroke="#0F7A70" stroke-width="1"/>
+          <circle cx="450" cy="450" r="430" stroke="#0F7A70" stroke-width="1"/>
+        </svg>
+      </div>
+
+      <div class="relative max-w-6xl mx-auto px-6 text-center">
+
+        <!-- eyebrow -->
+        <span class="reveal inline-block font-mono text-[11px] md:text-xs uppercase tracking-[0.3em] text-verdigris border border-verdigris/40 rounded-full px-4 py-1.5">
+          Premium Drinkware
+        </span>
+
+        <!-- headline: universal across any drinkware product -->
+        <h1 class="reveal text-balance font-display font-extrabold text-ink leading-[0.95] tracking-tight mt-6 text-[13vw] sm:text-6xl md:text-7xl lg:text-[6.5rem]">
+          Style You Can<br>
+          <span class="text-aqua">Carry.</span>
+        </h1>
+
+        <p class="reveal text-balance max-w-xl mx-auto mt-6 text-base md:text-lg text-ink-soft/80">
+          Premium drinkware designed for the way you actually live —
+          sturdy, sleek, and built to keep up with your every day.
+        </p>
+
+        <!-- CTA -->
+        <div class="reveal mt-9 flex flex-col items-center gap-4">
+          <!-- UPDATE WHATSAPP NUMBER HERE (2 of 3) -->
+          <a href="https://wa.me/919416264587?text=Hi%21%20I%27d%20like%20to%20order%20this%20product%20from%20batli.in"
+             target="_blank" rel="noopener" id="buy"
+             class="btn-aqua font-mono text-sm uppercase tracking-wider font-medium px-8 py-4 rounded-full inline-flex items-center gap-2.5">
+            <svg viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5 shrink-0"><path d="M12.04 2c-5.46 0-9.9 4.44-9.9 9.9 0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.9-4.44 9.9-9.9 0-2.64-1.03-5.12-2.9-6.99A9.82 9.82 0 0 0 12.04 2zm5.78 14.14c-.24.68-1.4 1.32-1.93 1.4-.5.08-1.12.11-1.8-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.17-4.94-4.37-.14-.2-1.18-1.57-1.18-3 0-1.42.75-2.12 1.02-2.41.26-.29.58-.36.77-.36.2 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2 .89 2.14.07.14.12.31.02.5-.1.19-.15.31-.29.48-.14.17-.3.37-.43.5-.14.14-.29.29-.13.57.17.28.75 1.24 1.62 2.01 1.11.99 2.05 1.3 2.33 1.44.28.14.44.12.6-.07.17-.19.71-.83.9-1.11.19-.28.38-.24.63-.14.26.1 1.65.78 1.93.92.28.14.47.21.54.33.07.12.07.68-.17 1.36z"/></svg>
+            Buy Now
+          </a>
+
+          <p class="font-mono text-[11px] uppercase tracking-widest text-ink-soft/50">
+            4.9★ from 2,000+ happy sippers · Free shipping · 30-day returns
+          </p>
+        </div>
+
+        <!-- ================= PRODUCT STAGE ================= -->
+        <div class="relative mt-16 md:mt-20 flex justify-center">
+
+          <!-- glow plinth behind product -->
+          <div class="absolute bottom-6 w-64 h-16 md:w-80 md:h-20 bg-aqua/20 blur-3xl rounded-full"></div>
+
+          <!-- hang-tag signature element -->
+          <div class="animate-sway absolute -top-3 right-[6%] sm:right-[10%] md:right-[14%] z-20 hidden sm:block">
+            <div class="w-2.5 h-2.5 rounded-full border border-ink/30 mx-auto mb-[-1px]"></div>
+            <div class="bg-ink text-paper rounded-lg px-4 py-3 shadow-xl rotate-[7deg] text-center">
+              <p class="font-mono text-[10px] uppercase tracking-widest text-paper/60">Bestseller</p>
+              <p class="font-display font-bold text-sm mt-0.5">★ 4.9 Rated</p>
+            </div>
+          </div>
+
+          <!-- ============================================ -->
+          <!-- SWAP YOUR PRODUCT IMAGE HERE                  -->
+          <!-- This <img> currently points to product-image.jpg  -->
+          <!-- (must sit in the same folder as this HTML file).  -->
+          <!-- For your next product, just replace that file (or -->
+          <!-- update the src path below) — everything else on   -->
+          <!-- this page stays the same.                          -->
+          <!-- ============================================ -->
+          <div class="animate-float relative z-10 w-[260px] sm:w-[340px] md:w-[440px] lg:w-[500px] rounded-[1.75rem] overflow-hidden shadow-2xl ring-1 ring-ink/5">
+            <img
+              src="Screenshot 2026-07-25 111444.png"
+              alt="batli.in — Eco Brew Mug with Bamboo Lid"
+              class="w-full h-full object-cover">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         BENEFITS SECTION
+    ========================================================== -->
+    <section class="bg-sand text-ink py-24 md:py-32">
+      <div class="max-w-6xl mx-auto px-6">
+
+        <div class="reveal text-center max-w-2xl mx-auto mb-16">
+          <span class="font-mono text-xs uppercase tracking-[0.3em] text-aqua-deep">Why batli</span>
+          <h2 class="font-display font-extrabold text-3xl md:text-5xl tracking-tight mt-4 text-balance">
+            Built for the details you feel every day.
+          </h2>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 md:gap-10">
+
+          <!-- Feature 1 -->
+          <div class="reveal">
+            <div class="w-12 h-12 rounded-full bg-aqua/10 flex items-center justify-center text-aqua-deep mb-5">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6">
+                <path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/>
+                <path d="M9 12l2 2 4-4"/>
+              </svg>
+            </div>
+            <h3 class="font-display font-bold text-lg">Premium Build</h3>
+            <p class="text-ink-soft/70 text-sm mt-2 leading-relaxed">
+              Made from food-grade, high-grade materials that shrug off drops, scratches, and daily chaos.
+            </p>
+          </div>
+
+          <!-- Feature 2 -->
+          <div class="reveal">
+            <div class="w-12 h-12 rounded-full bg-aqua/10 flex items-center justify-center text-aqua-deep mb-5">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6">
+                <path d="M4 8h16M4 12h16M4 16h16"/>
+              </svg>
+            </div>
+            <h3 class="font-display font-bold text-lg">Ergonomic Design</h3>
+            <p class="text-ink-soft/70 text-sm mt-2 leading-relaxed">
+              Shaped to sit right in your hand, your bag, and your cupholder — comfort in every detail.
+            </p>
+          </div>
+
+          <!-- Feature 3 -->
+          <div class="reveal">
+            <div class="w-12 h-12 rounded-full bg-aqua/10 flex items-center justify-center text-aqua-deep mb-5">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6">
+                <line x1="12" y1="3" x2="12" y2="14"/>
+                <circle cx="12" cy="17" r="3"/>
+              </svg>
+            </div>
+            <h3 class="font-display font-bold text-lg">All-Day Insulation</h3>
+            <p class="text-ink-soft/70 text-sm mt-2 leading-relaxed">
+              Keeps drinks hot or cold for hours, so your first sip tastes as good as your last.
+            </p>
+          </div>
+
+          <!-- Feature 4 -->
+          <div class="reveal">
+            <div class="w-12 h-12 rounded-full bg-aqua/10 flex items-center justify-center text-aqua-deep mb-5">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6">
+                <path d="M12 3s6 7 6 11a6 6 0 01-12 0c0-4 6-11 6-11z"/>
+              </svg>
+            </div>
+            <h3 class="font-display font-bold text-lg">Effortless Clean</h3>
+            <p class="text-ink-soft/70 text-sm mt-2 leading-relaxed">
+              A wide mouth and smooth interior make rinsing and washing a ten-second job.
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SOCIAL PROOF / TRUST SECTION
+    ========================================================== -->
+    <section class="bg-paper py-24 md:py-32">
+      <div class="max-w-6xl mx-auto px-6">
+
+        <div class="reveal text-center max-w-2xl mx-auto mb-16">
+          <span class="font-mono text-xs uppercase tracking-[0.3em] text-verdigris">Loved on repeat</span>
+          <h2 class="font-display font-extrabold text-3xl md:text-5xl tracking-tight mt-4 text-ink text-balance">
+            4.9 / 5 from 2,000+ happy sippers
+          </h2>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-6 md:gap-8">
+
+          <!-- Review 1 -->
+          <div class="reveal bg-paper-deep rounded-2xl p-7 border border-ink/5">
+            <div class="flex gap-1 text-aqua mb-4">
+              <svg viewBox="0 0 20 20" fill="currentColor" class="w-4 h-4"><path d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 14.9l-5.2 2.8 1-5.9L1.5 7.7l5.9-.8L10 1.5z"/></svg>
+              <svg viewBox="0 0 20 20" fill="currentColor" class="w-4 h-4"><path d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 14.9l-5.2 2.8 1-5.9L1.5 7.7l5.9-.8L10 1.5z"/></svg>
+              <svg viewBox="0 0 20 20" fill="currentColor" class="w-4 h-4"><path d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 14.9l-5.2 2.8 1-5.9L1.5 7.7l5.9-.8L10 1.5z"/></svg>
+              <svg viewBox="0 0 20 20" fill="currentColor" class="w-4 h-4"><path d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 14.9l-5.2 2.8 1-5.9L1.5 7.7l5.9-.8L10 1.5z"/></svg>
+              <svg viewBox="0 0 20 20" fill="currentColor" class="w-4 h-4"><path d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 14.9l-5.2 2.8 1-5.9L1.5 7.7l5.9-.8L10 1.5z"/></svg>
+            </div>
+            <p class="text-ink-soft/80 text-sm leading-relaxed">
+              The best drinkware I own. Doesn't leave my desk, and it still looks brand new after months of daily use.
+            </p>
+            <p class="font-mono text-xs text-ink-soft/40 mt-5 uppercase tracking-wider">Ananya R. — Verified Buyer</p>
+          </div>
+
+          <!-- Review 2 -->
+          <div class="reveal bg-paper-deep rounded-2xl p-7 border border-ink/5">
+            <div class="flex gap-1 text-aqua mb-4">
+              <svg viewBox="0 0 20 20" fill="currentColor" class="w-4 h-4"><path d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 14.9l-5.2 2.8 1-5.9L1.5 7.7l5.9-.8L10 1.5z"/></svg>
+              <svg viewBox="0 0 20 20" fill="currentColor" class="w-4 h-4"><path d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 14.9l-5.2 2.8 1-5.9L1.5 7.7l5.9-.8L10 1.5z"/></svg>
+              <svg viewBox="0 0 20 20" fill="currentColor" class="w-4 h-4"><path d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 14.9l-5.2 2.8 1-5.9L1.5 7.7l5.9-.8L10 1.5z"/></svg>
+              <svg viewBox="0 0 20 20" fill="currentColor" class="w-4 h-4"><path d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 14.9l-5.2 2.8 1-5.9L1.5 7.7l5.9-.8L10 1.5z"/></svg>
+              <svg viewBox="0 0 20 20" fill="currentColor" class="w-4 h-4"><path d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 14.9l-5.2 2.8 1-5.9L1.5 7.7l5.9-.8L10 1.5z"/></svg>
+            </div>
+            <p class="text-ink-soft/80 text-sm leading-relaxed">
+              Feels genuinely premium in hand, and the insulation actually works — hot coffee stayed hot till lunch.
+            </p>
+            <p class="font-mono text-xs text-ink-soft/40 mt-5 uppercase tracking-wider">Rohan K. — Verified Buyer</p>
+          </div>
+
+          <!-- Review 3 -->
+          <div class="reveal bg-paper-deep rounded-2xl p-7 border border-ink/5">
+            <div class="flex gap-1 text-aqua mb-4">
+              <svg viewBox="0 0 20 20" fill="currentColor" class="w-4 h-4"><path d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 14.9l-5.2 2.8 1-5.9L1.5 7.7l5.9-.8L10 1.5z"/></svg>
+              <svg viewBox="0 0 20 20" fill="currentColor" class="w-4 h-4"><path d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 14.9l-5.2 2.8 1-5.9L1.5 7.7l5.9-.8L10 1.5z"/></svg>
+              <svg viewBox="0 0 20 20" fill="currentColor" class="w-4 h-4"><path d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 14.9l-5.2 2.8 1-5.9L1.5 7.7l5.9-.8L10 1.5z"/></svg>
+              <svg viewBox="0 0 20 20" fill="currentColor" class="w-4 h-4"><path d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 14.9l-5.2 2.8 1-5.9L1.5 7.7l5.9-.8L10 1.5z"/></svg>
+              <svg viewBox="0 0 20 20" fill="currentColor" class="w-4 h-4"><path d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 14.9l-5.2 2.8 1-5.9L1.5 7.7l5.9-.8L10 1.5z"/></svg>
+            </div>
+            <p class="text-ink-soft/80 text-sm leading-relaxed">
+              Bought one for the gym, and now the whole family has one in a different colour. Easy to recommend.
+            </p>
+            <p class="font-mono text-xs text-ink-soft/40 mt-5 uppercase tracking-wider">Meera S. — Verified Buyer</p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         FINAL CTA STRIP — one saturated brand-color moment
+    ========================================================== -->
+    <section class="bg-aqua py-20 md:py-28">
+      <div class="reveal max-w-2xl mx-auto px-6 text-center">
+        <h2 class="font-display font-extrabold text-3xl md:text-4xl text-paper tracking-tight text-balance">
+          Ready to upgrade your everyday carry?
+        </h2>
+        <p class="text-paper/80 mt-4">Free shipping across India · 30-day easy returns</p>
+        <!-- UPDATE WHATSAPP NUMBER HERE (3 of 3) -->
+        <a href="https://wa.me/919416264587?text=Hi%21%20I%27d%20like%20to%20order%20this%20product%20from%20batli.in"
+           target="_blank" rel="noopener"
+           class="btn-paper inline-flex items-center gap-2.5 mt-8 font-mono text-sm uppercase tracking-wider font-medium px-8 py-4 rounded-full">
+          <svg viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5 shrink-0"><path d="M12.04 2c-5.46 0-9.9 4.44-9.9 9.9 0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.9-4.44 9.9-9.9 0-2.64-1.03-5.12-2.9-6.99A9.82 9.82 0 0 0 12.04 2zm5.78 14.14c-.24.68-1.4 1.32-1.93 1.4-.5.08-1.12.11-1.8-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.17-4.94-4.37-.14-.2-1.18-1.57-1.18-3 0-1.42.75-2.12 1.02-2.41.26-.29.58-.36.77-.36.2 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2 .89 2.14.07.14.12.31.02.5-.1.19-.15.31-.29.48-.14.17-.3.37-.43.5-.14.14-.29.29-.13.57.17.28.75 1.24 1.62 2.01 1.11.99 2.05 1.3 2.33 1.44.28.14.44.12.6-.07.17-.19.71-.83.9-1.11.19-.28.38-.24.63-.14.26.1 1.65.78 1.93.92.28.14.47.21.54.33.07.12.07.68-.17 1.36z"/></svg>
+          Buy Now
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       FOOTER
+  ========================================================== -->
+  <footer class="bg-paper border-t border-ink/10 py-10">
+    <div class="max-w-6xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <span class="font-display font-extrabold text-lg text-ink">
+        batli<span class="text-aqua">.</span>in
+      </span>
+      <p class="font-mono text-xs text-ink-soft/50 uppercase tracking-wider text-center">
+        © 2026 batli.in — All rights reserved.
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    // Scroll-reveal animations
+    const revealEls = document.querySelectorAll('.reveal');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in-view');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    revealEls.forEach((el) => io.observe(el));
+
+    // Header shadow on scroll
+    const header = document.getElementById('site-header');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 10) {
+        header.classList.add('shadow-md', 'border-b', 'border-ink/10');
+      } else {
+        header.classList.remove('shadow-md', 'border-b', 'border-ink/10');
+      }
+    });
+  </script>
+
+</body>
+</html>
